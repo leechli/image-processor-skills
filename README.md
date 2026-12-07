@@ -19,15 +19,27 @@
 
 ## 安装方式
 
-### 1. 安装 Skill
+### 方式一：让 AI 直接帮你安装（推荐）
 
-直接克隆到全局 `~/.agents/skills/` 目录：
+打开你的 AI 工具（Antigravity / Codex / Claude Code 等），直接把下面这段话复制发给它即可自动完成安装、依赖配置与自检：
+
+```text
+请帮我安装 image-processor Skill 并配好全部依赖：
+1. 将 https://github.com/leechli/image-processor-skills.git 克隆到 ~/.agents/skills/image-processor（如果目录已存在则拉取最新代码），并确保 scripts/run.sh 和 scripts/image_processor.py 具有可执行权限。
+2. 检查并安装必需依赖 Python Pillow（如果本机 Python 缺少 Pillow 且没有 uv，帮我执行 pip3 install pillow；macOS Apple Silicon 如遇架构冲突请确认可用 python3 环境）。
+3. 安装本地极限压缩引擎依赖：macOS 使用 brew install pngquant oxipng mozjpeg webp；Linux 使用对应包管理器安装 pngquant、oxipng、webp（以及可选 mozjpeg）。
+4. 运行 ~/.agents/skills/image-processor/scripts/run.sh engines 检查所有引擎是否就绪，并向我汇报安装结果。
+```
+
+### 方式二：手动命令行安装
+
+#### 1. 克隆 Skill 到全局目录
 
 ```bash
 git clone https://github.com/leechli/image-processor-skills.git ~/.agents/skills/image-processor
 ```
 
-### 2. 安装依赖
+#### 2. 安装依赖
 
 **必需依赖**：Python 3 + Pillow（若未安装，脚本也可在存在 `uv` 时自动以 `uv run --with pillow` 运行）：
 
